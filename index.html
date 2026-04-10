@@ -206,17 +206,18 @@ html, body {
    ============================================================ */
 .letter-ribbon {
   position: absolute;
-  bottom: 80px; /* peek from envelope */
+  bottom: 80px;
   left: 50%;
-  transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(100px); /* 👈 ADD */
+  opacity: 0; /* 👈 ADD */
   width: 250px;
-  z-index: 3; /* behind flap initially */
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.75s;
+  z-index: 3;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
 }
 
 .letter-ribbon.risen {
   transform: translateX(-50%) translateY(-320px);
-  z-index: 15;
+  opacity: 1; /* 👈 ADD */
 }
 
 /* Letter: the actual paper */
@@ -384,7 +385,8 @@ html, body {
 .page-right { border-radius: 0 3px 3px 0;
    transform-origin: left;
    position: relative;
-   z-index: 2;}
+   z-index: 2;
+   overflow: hidden;}
 
 .page-right.flipped {
   transform: rotateY(-180deg);
@@ -447,7 +449,7 @@ html, body {
 /* Right: Birthday message */
 .message-scroll {
   overflow-y: auto;
-  max-height: 100%;
+  height: 100%;
   padding: 4px 2px;
   scrollbar-width: none;
   display: flex;
@@ -816,31 +818,8 @@ html, body {
     </div>
 
     <!-- Nav buttons -->
-    <div class="spread-nav">
-      <button class="snav-btn" onclick="closeSpread()">← Close</button>
-      <button class="snav-btn" onclick="showBack()">God's blessing →</button>
-    </div>
-  </div>
-</div>
 
 <!-- ─────────── STAGE 3: BACK OF LETTER ──────────────────────────── -->
-<div class="back-wrapper" id="backWrapper">
-  <div class="back-card" id="backCard">
-    <div class="back-heart">❤️</div>
-    <div class="gold-line"></div>
-    <div class="back-title">
-      God bless you<br>in every season,<br>my love.
-    </div>
-    <div class="gold-line"></div>
-    <!--
-      ✏️ CUSTOMIZE: Change this tagline
-    -->
-    <div class="back-tagline">Always & forever yours</div>
-    <div class="back-btn-wrap">
-      <button class="snav-btn" onclick="hideBack()">← Back</button>
-    </div>
-  </div>
-</div>
 
 
 <!-- ─────────── JAVASCRIPT ────────────────────────────────────────── -->
@@ -940,22 +919,8 @@ html, body {
   }
 
   /* ── STEP 3 — Back of letter ─────────────  */
-  function showBack() {
-    spreadEl.classList.remove('shown');
-    setTimeout(() => {
-      spreadWrapper.classList.remove('active');
-      backWrapper.classList.add('active');
-      phase = 3;
-    }, 400);
-    stopVoice();
-  }
+ 
 
-  function hideBack() {
-    backWrapper.classList.remove('active');
-    spreadWrapper.classList.add('active');
-    requestAnimationFrame(() => requestAnimationFrame(() => spreadEl.classList.add('shown')));
-    phase = 2;
-  }
 
   /* ── Music ──────────────────────────────── */
   function toggleMusic() {
@@ -1019,9 +984,13 @@ html, body {
     }
   }
 
-  function flipPage() {
+function flipPage() {
   const page = document.querySelector('.page-right');
   page.classList.toggle('flipped');
+
+  const voiceAudio = document.getElementById('voiceAudio');
+  voiceAudio.pause();
+  voiceAudio.currentTime = 0;
 }
 </script>
 
