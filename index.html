@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday, My Love 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+:root {
+  --cream:      #fdf5e4;
+  --cream-dark: #f0e2c4;
+  --wine:       #6b0f1a;
+  --wine-light: #8b1a2a;
+  --wine-dark:  #45070f;
+  --gold:       #c9a84c;
+  --gold-light: #e5c96e;
+  --blush:      #e8b4b8;
+  --ink:        #3d1a20;
+  --bg:         #0f0008;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Cormorant Garamond', serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND
+   ============================================================ */
+.bg-canvas {
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(107,15,26,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(80,10,20,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 10%, rgba(60,5,15,0.15) 0%, transparent 60%),
+    #0f0008;
+  z-index: 0;
+}
+
+/* Floating sparkles */
+.sparkles { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.sp {
+  position:absolute;
+  opacity:0;
+  animation: spFloat linear infinite;
+  font-size: 14px;
+}
+
+@keyframes spFloat {
+  0%   { opacity:0; transform: translateY(0) rotate(0deg) scale(0.5); }
+  10%  { opacity:0.9; }
+  85%  { opacity:0.6; }
+  100% { opacity:0; transform: translateY(-105vh) rotate(720deg) scale(0.3); }
+}
+
+/* ============================================================
+   SCENE WRAPPER
+   ============================================================ */
+.scene {
+  position: fixed; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* ============================================================
+   MUSIC BUTTON
+   ============================================================ */
+.music-btn {
+  position: fixed;
+  top: 18px; right: 18px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  background: rgba(255,255,255,0.04);
+  color: var(--gold);
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s;
+}
+.music-btn:hover { background: rgba(201,168,76,0.12); }
+.music-btn.muted { opacity: 0.4; }
+
+/* ============================================================
+   STAGE 0 — ENVELOPE
+   ============================================================ */
+.envelope-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.tap-hint {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* Envelope container (3D perspective) */
+.env-wrap {
+  cursor: pointer;
+  perspective: 800px;
+  width: 300px;
+  height: 210px;
+  position: relative;
+  filter: drop-shadow(0 20px 50px rgba(107,15,26,0.5));
+  transition: filter 0.3s;
+}
+.env-wrap:hover {
+  filter: drop-shadow(0 24px 60px rgba(201,168,76,0.3));
+}
+
+/* Envelope body */
+.env-body {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 300px; height: 190px;
+  border-radius: 3px 3px 5px 5px;
+  overflow: hidden;
+}
+
+.env-body-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, #8b1a2a 0%, #6b0f1a 40%, #4a0a12 100%);
+}
+
+/* Diagonal chevron lines inside envelope */
+.env-body-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, transparent 48%, rgba(255,255,255,0.07) 50%, transparent 52%),
+    linear-gradient(225deg, transparent 48%, rgba(255,255,255,0.07) 50%, transparent 52%);
+}
+
+.env-body-border {
+  position: absolute;
+  inset: 4px 4px 4px 4px;
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Wax seal */
+.env-seal {
+  position: absolute;
+  bottom: 50%; left: 50%;
+  transform: translate(-50%, 50%);
+  width: 48px; height: 48px;
+  background: radial-gradient(circle, #e5c96e 0%, #c9a84c 50%, #a07830 100%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
+  z-index: 5;
+  transition: transform 0.5s, opacity 0.5s;
+  transform-origin: center;
+}
+
+/* Envelope flap */
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 300px; height: 130px;
+  clip-path: polygon(0 0, 100% 0, 50% 86%);
+  background: linear-gradient(160deg, #a01d30 0%, #780d1c 60%, #5a0a16 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 8;
+  backface-visibility: hidden;
+}
+
+/* Open state */
+.env-wrap.flap-open .env-flap {
+  transform: rotateX(-180deg);
+  z-index: 2;
+}
+.env-wrap.flap-open .env-seal {
+  opacity: 0;
+  transform: translate(-50%, 50%) scale(0);
+}
+
+/* ============================================================
+   LETTER RIBBON (comes out of envelope)
+   ============================================================ */
+.letter-ribbon {
+  position: absolute;
+  bottom: 80px; /* peek from envelope */
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: 250px;
+  z-index: 3; /* behind flap initially */
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s 0.75s;
+}
+
+.letter-ribbon.risen {
+  transform: translateX(-50%) translateY(-320px);
+  z-index: 15;
+}
+
+/* Letter: the actual paper */
+.letter-card {
+  width: 250px;
+  background: linear-gradient(160deg, #fffdf5 0%, var(--cream) 60%, var(--cream-dark) 100%);
+  border-radius: 3px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+.letter-card:hover {
+  box-shadow: 0 16px 50px rgba(107,15,26,0.4), 0 0 0 1px rgba(201,168,76,0.2);
+}
+
+/* Inner gold border frame */
+.letter-inner-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Paper texture lines */
+.letter-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(0,0,0,0.03) 28px,
+    transparent 29px
+  );
+  pointer-events: none;
+}
+
+/* ---- COVER PAGE ---- */
+.cover-page {
+  position: relative;
+  width: 250px;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.cover-ornament-top {
+  font-size: 11px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-style: italic;
+  color: var(--wine);
+  text-align: center;
+  line-height: 1.25;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 14px auto;
+}
+
+.cover-subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.cover-tap {
+  position: absolute;
+  bottom: 18px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(107,15,26,0.4);
+  text-transform: uppercase;
+  animation: blink 2s infinite;
+}
+
+/* ---- OPEN SPREAD (two pages) ---- */
+.spread-wrapper {
+  display: none;
+  position: fixed; inset: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+  background: rgba(10,0,5,0.0);
+  transition: background 0.5s;
+}
+.spread-wrapper.active {
+  display: flex;
+  background: rgba(10,0,5,0.85);
+}
+
+.spread {
+  display: flex;
+  gap: 0;
+  width: min(560px, 98vw);
+  height: min(370px, 85vh);
+  position: relative;
+  transform: scale(0.85);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.55s;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+  perspective: 1500px;
+}
+
+.spread.shown {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Spine shadow between pages */
+.spine {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: linear-gradient(to right, rgba(0,0,0,0.2), rgba(0,0,0,0.05), rgba(0,0,0,0.2));
+  z-index: 10;
+}
+
+/* Individual page */
+.page {
+  flex: 1;
+  background: linear-gradient(160deg, #fffdf5 0%, var(--cream) 100%);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+  backface-visibility: hidden;
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201,168,76,0.3);
+  pointer-events: none;
+}
+
+.page-left { border-radius: 3px 0 0 3px; }
+.page-right { border-radius: 0 3px 3px 0;
+   transform-origin: left;
+   position: relative;
+   z-index: 2;}
+
+.page-right.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #fffdf5 0%, var(--cream) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Left: Photo frame */
+.photo-frame {
+  width: min(148px, 40vw);
+  height: min(158px, 40vw);
+  border: 2px solid var(--gold);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #e8d5c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(107,15,26,0.25), 3px 3px 0 rgba(201,168,76,0.15);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.photo-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder-text {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(107,15,26,0.4);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px;
+  line-height: 1.6;
+}
+
+.page-caption {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(11px, 2.5vw, 13px);
+  color: var(--wine);
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* Right: Birthday message */
+.message-scroll {
+  overflow-y: auto;
+  max-height: 100%;
+  padding: 4px 2px;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.message-scroll::-webkit-scrollbar { display: none; }
+
+.message-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(11px, 2.4vw, 13px);
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.85;
+  text-align: center;
+}
+
+/* Voice note pill */
+.vn-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(107,15,26,0.07);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 24px;
+  padding: 7px 14px;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.vn-pill:hover { background: rgba(107,15,26,0.12); }
+
+.vn-play {
+  width: 28px; height: 28px;
+  background: var(--wine);
+  border-radius: 50%;
+  border: none;
+  color: white;
+  font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s;
+  padding: 0;
+}
+.vn-play:hover { background: var(--wine-light); transform: scale(1.1); }
+
+.vn-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--wine);
+  text-transform: uppercase;
+}
+
+.vn-wave {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+.vn-bar {
+  flex: 1;
+  background: rgba(107,15,26,0.25);
+  border-radius: 2px;
+  animation: waveAnim ease-in-out infinite;
+}
+@keyframes waveAnim {
+  0%,100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+.vn-playing .vn-bar { background: var(--wine); }
+.vn-bar:nth-child(1) { height:6px; animation-delay:0s; animation-duration:0.5s; }
+.vn-bar:nth-child(2) { height:14px; animation-delay:0.1s; animation-duration:0.6s; }
+.vn-bar:nth-child(3) { height:10px; animation-delay:0.2s; animation-duration:0.4s; }
+.vn-bar:nth-child(4) { height:16px; animation-delay:0.05s; animation-duration:0.7s; }
+.vn-bar:nth-child(5) { height:8px; animation-delay:0.15s; animation-duration:0.5s; }
+
+.page-close {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(14px, 3.5vw, 17px);
+  color: var(--wine);
+  text-align: center;
+}
+
+/* Page divider */
+.page-div {
+  width: 50px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  flex-shrink: 0;
+}
+
+/* Spread nav buttons */
+.spread-nav {
+  position: absolute;
+  bottom: -48px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.snav-btn {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.snav-btn:hover { background: rgba(201,168,76,0.1); }
+
+/* ---- BACK PAGE ---- */
+.back-wrapper {
+  display: none;
+  position: fixed; inset: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  background: rgba(10,0,5,0.88);
+  transition: background 0.5s;
+}
+.back-wrapper.active { display: flex; }
+
+.back-card {
+  width: min(260px, 85vw);
+  height: min(350px, 75vh);
+  background: linear-gradient(160deg, #fffdf5 0%, var(--cream) 100%);
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  padding: 30px;
+  transform: rotateY(90deg);
+  transition: transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.back-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(201,168,76,0.35);
+  pointer-events: none;
+}
+.back-wrapper.active .back-card { transform: rotateY(0deg); }
+
+.back-heart {
+  font-size: clamp(48px, 15vw, 70px);
+  animation: heartbeat 1.6s ease-in-out infinite;
+  line-height: 1;
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  30%      { transform: scale(1.18); }
+  60%      { transform: scale(1.1); }
+}
+
+.back-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(20px, 6vw, 28px);
+  color: var(--wine);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.back-tagline {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.back-btn-wrap {
+  margin-top: 18px;
+}
+
+/* ============================================================
+   CONFETTI BURST (on letter open)
+   ============================================================ */
+.confetti-layer {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.conf {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0;
+  animation: confFall 1.8s ease-out forwards;
+}
+@keyframes confFall {
+  0%   { opacity:1; transform: translateY(-20px) rotate(0deg) scale(1); }
+  100% { opacity:0; transform: translateY(100vh) rotate(600deg) scale(0.5); }
+}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.gold-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─────────── AUDIO ─────────────────────────────────────────────── -->
+<!--
+  🎵 HOW TO ADD MUSIC & VOICE NOTE:
+  1. Put your music file (e.g. "music.mp4") in the same folder as index.html
+  2. Put your voice note file (e.g. "voicenote.mp4") in the same folder
+  3. The file names must match what's in the src="" below
+-->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp4" type="audio/mpeg">
+  <!-- If no music.mp4, silence plays — no error shown -->
+</audio>
+<audio id="voiceAudio" preload="auto">
+  <source src="voicenote.mp4" type="audio/mpeg">
+</audio>
+
+<!-- Background -->
+<div class="bg-canvas"></div>
+
+<!-- Sparkles -->
+<div class="sparkles" id="sparkles"></div>
+
+<!-- Confetti burst layer -->
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<!-- Music toggle -->
+<button class="music-btn muted" id="musicBtn" onclick="toggleMusic()" title="Toggle music">♪</button>
+
+<!-- ─────────── STAGE 0: ENVELOPE ────────────────────────────────── -->
+<div class="scene" id="mainScene">
+  <div class="envelope-stage">
+    <div class="tap-hint" id="tapHint">✦ tap the envelope ✦</div>
+
+    <div class="env-wrap" id="envWrap" onclick="step1_openFlap()">
+      <!-- Letter paper (hidden behind flap initially) -->
+      <div class="letter-ribbon" id="letterRibbon">
+        <div class="letter-card" id="letterCard" onclick="step2_openLetter(event)">
+          <div class="letter-lines"></div>
+          <div class="letter-inner-border"></div>
+
+          <!-- COVER PAGE -->
+          <div class="cover-page" id="coverPage">
+            <div class="cover-ornament-top">✦ ✦ ✦</div>
+            <div class="cover-title">Happy<br>Birthday<br>Baby</div>
+            <div class="cover-divider"></div>
+            <div class="cover-subtitle">With all my love</div>
+            <div class="cover-tap">tap to open ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envelope body -->
+      <div class="env-body">
+        <div class="env-body-bg"></div>
+        <div class="env-body-border"></div>
+        <div class="env-seal" id="envSeal">💌</div>
+      </div>
+
+      <!-- Flap (on top) -->
+      <div class="env-flap" id="envFlap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── STAGE 2: OPEN SPREAD ─────────────────────────────── -->
+<div class="spread-wrapper" id="spreadWrapper">
+  <div class="spread" id="spreadEl">
+    <div class="spine"></div>
+
+    <!-- LEFT PAGE — Photo -->
+    <div class="page page-left">
+      <div class="photo-frame">
+        <!--
+          📸 HOW TO ADD YOUR PHOTO:
+          Replace "photo.jpg" with your actual photo filename.
+          Put the photo file in the same folder as index.html.
+        -->
+        <img
+          src="photo.jpeg"
+          alt="Us"
+          onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex'"
+        >
+        <div class="photo-placeholder-text" id="photoPlaceholder" style="display:none">
+          📸<br><br>Add your<br>photo here<br><br><span style="font-size:8px;opacity:0.6;">Replace photo.jpeg<br>in the folder</span>
+        </div>
+      </div>
+      <div class="gold-line"></div>
+      <!--
+        ✏️ CUSTOMIZE: Change this bottom caption on the left page
+      -->
+      <div class="page-caption">
+        You are the best man I’ve ever known 💕
+      </div>
+    </div>
+
+    <!-- RIGHT PAGE — Message -->
+    <div class="page page-right" onclick="flipPage()">
+      <div class="message-scroll">
+        <!--
+          ✏️ CUSTOMIZE: Change this birthday message to your own words!
+        -->
+        <div class="message-text">
+           Happy birthday my love 🤍<br><br>
+
+       I just wanted to take a moment to tell you I appreciate you a lot.<br><br>
+
+       You’ve been such a positive part of my life, and I genuinely enjoy having you around.<br><br>
+
+      I like how you make things feel easy and natural between us…<br>
+      it means more to me than I probably say out loud.<br><br>
+
+      I hope today feels really good for you,<br>
+      and that you feel loved, celebrated, and happy.<br><br>
+
+      Enjoy your day baby ❤️
+        </div>
+
+        <div class="page-back">
+            <div>
+                <h2 style="color: #6b0f1a;">May God protect you and bless you always❤️</h2>
+                <P style="font-style: italic;">Forever yours</P>
+            </div>
+        </div>
+
+        <div class="page-div"></div>
+
+        <!-- Voice note player -->
+        <div class="vn-pill" id="vnPill" onclick="toggleVoice()">
+          <button class="vn-play" id="vnPlayBtn" aria-label="Play voice note">▶</button>
+          <div class="vn-wave" id="vnWave">
+            <div class="vn-bar"></div>
+            <div class="vn-bar"></div>
+            <div class="vn-bar"></div>
+            <div class="vn-bar"></div>
+            <div class="vn-bar"></div>
+          </div>
+          <div class="vn-label">voice note 🎙</div>
+        </div>
+
+        <div class="page-div"></div>
+
+        <!--
+          ✏️ CUSTOMIZE: Change the closing line below
+        -->
+        <div class="page-close">I love you so much. ❤️</div>
+      </div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="spread-nav">
+      <button class="snav-btn" onclick="closeSpread()">← Close</button>
+      <button class="snav-btn" onclick="showBack()">God's blessing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── STAGE 3: BACK OF LETTER ──────────────────────────── -->
+<div class="back-wrapper" id="backWrapper">
+  <div class="back-card" id="backCard">
+    <div class="back-heart">❤️</div>
+    <div class="gold-line"></div>
+    <div class="back-title">
+      God bless you<br>in every season,<br>my love.
+    </div>
+    <div class="gold-line"></div>
+    <!--
+      ✏️ CUSTOMIZE: Change this tagline
+    -->
+    <div class="back-tagline">Always & forever yours</div>
+    <div class="back-btn-wrap">
+      <button class="snav-btn" onclick="hideBack()">← Back</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─────────── JAVASCRIPT ────────────────────────────────────────── -->
+<script>
+  /* ── State ─────────────────────────────── */
+  let phase = 0; // 0=envelope, 1=letter-out, 2=spread, 3=back
+  let musicOn = false;
+  let voiceOn = false;
+
+  const bgMusic    = document.getElementById('bgMusic');
+  const voiceAudio = document.getElementById('voiceAudio');
+  const musicBtn   = document.getElementById('musicBtn');
+  const tapHint    = document.getElementById('tapHint');
+  const envWrap    = document.getElementById('envWrap');
+  const envFlap    = document.getElementById('envFlap');
+  const envSeal    = document.getElementById('envSeal');
+  const letterRibbon = document.getElementById('letterRibbon');
+  const letterCard   = document.getElementById('letterCard');
+  const coverPage    = document.getElementById('coverPage');
+  const spreadWrapper = document.getElementById('spreadWrapper');
+  const spreadEl     = document.getElementById('spreadEl');
+  const backWrapper  = document.getElementById('backWrapper');
+  const vnPlayBtn    = document.getElementById('vnPlayBtn');
+  const vnPill       = document.getElementById('vnPill');
+  const vnWave       = document.getElementById('vnWave');
+
+  /* ── Sparkles ──────────────────────────── */
+  (function spawnSparkles() {
+    const c = document.getElementById('sparkles');
+    const glyphs = ['✦','✧','❤','♡','✿','˚','·','*','°'];
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('div');
+      s.className = 'sp';
+      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      s.style.cssText = `
+        left:${Math.random()*100}%;
+        color:hsl(${Math.random()<0.5?'350':'42'},${60+Math.random()*30}%,${55+Math.random()*20}%);
+        font-size:${10+Math.random()*14}px;
+        animation-duration:${6+Math.random()*12}s;
+        animation-delay:${Math.random()*12}s;
+      `;
+      c.appendChild(s);
+    }
+  })();
+
+  /* ── STEP 1 — Open Envelope Flap ────────── */
+  function step1_openFlap() {
+    if (phase !== 0) return;
+    phase = 1;
+
+    // Try to play music on first user gesture
+    bgMusic.play().then(() => {
+      musicOn = true;
+      musicBtn.classList.remove('muted');
+    }).catch(() => {});
+
+    tapHint.style.opacity = '0';
+    tapHint.style.transition = 'opacity 0.5s';
+
+    // Open flap
+    envFlap.style.transform = 'rotateX(-180deg)';
+    envFlap.style.zIndex = '2';
+    envSeal.style.opacity = '0';
+    envSeal.style.transform = 'translate(-50%, 50%) scale(0)';
+
+    // Letter rises after flap starts opening
+    setTimeout(() => {
+      letterRibbon.classList.add('risen');
+    }, 550);
+  }
+
+  /* ── STEP 2 — Open Letter Cover ─────────── */
+  function step2_openLetter(e) {
+    e.stopPropagation();
+    if (phase !== 1) return;
+    phase = 2;
+
+    confettiBurst();
+
+    // Show spread
+    spreadWrapper.classList.add('active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        spreadEl.classList.add('shown');
+      });
+    });
+  }
+
+  /* ── Close spread back to letter ────────── */
+  function closeSpread() {
+    spreadEl.classList.remove('shown');
+    setTimeout(() => {
+      spreadWrapper.classList.remove('active');
+      phase = 1;
+    }, 500);
+    stopVoice();
+  }
+
+  /* ── STEP 3 — Back of letter ─────────────  */
+  function showBack() {
+    spreadEl.classList.remove('shown');
+    setTimeout(() => {
+      spreadWrapper.classList.remove('active');
+      backWrapper.classList.add('active');
+      phase = 3;
+    }, 400);
+    stopVoice();
+  }
+
+  function hideBack() {
+    backWrapper.classList.remove('active');
+    spreadWrapper.classList.add('active');
+    requestAnimationFrame(() => requestAnimationFrame(() => spreadEl.classList.add('shown')));
+    phase = 2;
+  }
+
+  /* ── Music ──────────────────────────────── */
+  function toggleMusic() {
+    if (musicOn) {
+      bgMusic.pause();
+      musicOn = false;
+      musicBtn.classList.add('muted');
+    } else {
+      bgMusic.play().catch(() => {});
+      musicOn = true;
+      musicBtn.classList.remove('muted');
+    }
+  }
+
+  /* ── Voice note ─────────────────────────── */
+  function toggleVoice() {
+    if (voiceOn) {
+      stopVoice();
+    } else {
+      voiceAudio.play().then(() => {
+        voiceOn = true;
+        vnPlayBtn.textContent = '⏸';
+        vnPill.classList.add('vn-playing');
+        vnWave.classList.add('vn-playing');
+      }).catch(() => {
+        // No voice file found — show a little indicator
+        vnPlayBtn.textContent = '×';
+        setTimeout(() => vnPlayBtn.textContent = '▶', 1200);
+      });
+
+      voiceAudio.onended = stopVoice;
+    }
+  }
+
+  function stopVoice() {
+    voiceAudio.pause();
+    voiceAudio.currentTime = 0;
+    voiceOn = false;
+    vnPlayBtn.textContent = '▶';
+    vnPill.classList.remove('vn-playing');
+    vnWave.classList.remove('vn-playing');
+  }
+
+  /* ── Confetti burst ─────────────────────── */
+  function confettiBurst() {
+    const layer = document.getElementById('confettiLayer');
+    const pieces = ['🎉','✨','💖','🌹','💫','❤️','🎊','✦','💛'];
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement('div');
+      d.className = 'conf';
+      d.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      d.style.cssText = `
+        left:${10+Math.random()*80}%;
+        top:${Math.random()*40}%;
+        font-size:${12+Math.random()*18}px;
+        animation-delay:${Math.random()*0.5}s;
+        animation-duration:${1.2+Math.random()*1}s;
+      `;
+      layer.appendChild(d);
+      setTimeout(() => d.remove(), 2500);
+    }
+  }
+
+  function flipPage() {
+  const page = document.querySelector('.page-right');
+  page.classList.toggle('flipped');
+}
+</script>
+
+</body>
+</html>
